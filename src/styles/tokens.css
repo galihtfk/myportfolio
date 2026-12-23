@@ -1,0 +1,140 @@
+:root {
+  /* Calm Archival Paper Palette */
+  --paper-cream: #f3efe7;
+  --paper-soft: #eae4d8;
+  --paper-elevated: #faf8f3;
+
+  /* Dark Layered Documentary Surface (Vox Charcoal, never flat #000) */
+  --archive-dark: #141416;
+  --archive-surface: #1d1d21;
+
+  /* Quiet Ink Hierarchy */
+  --ink-primary: #171615;
+  --ink-secondary: #686259;
+  --ink-muted: #8b8479;
+  --ink-on-dark: #f3efe7;
+  --ink-on-dark-muted: #a6a096;
+
+  /* Disciplined Single Primary Accent + Subtle Editorial Secondary */
+  --vox-yellow: #f2b705;
+  --editorial-red: #c8232c;
+  --impact-green: #22c55e;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  background-color: var(--paper-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-cream);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--vox-yellow);
+  color: var(--ink-primary);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-sans-editorial {
+  font-family: var(--font-sans);
+}
+
+.font-mono-archive {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+/* Clean, refined pill CTA buttons (Karolina Hess clarity + tactile press) */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  padding: 0.72rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms var(--ease-snappy),
+    color 150ms var(--ease-snappy),
+    transform 80ms var(--ease-snappy),
+    opacity 150ms var(--ease-snappy);
+}
+
+.btn-pill-accent {
+  background-color: var(--vox-yellow);
+  color: var(--ink-primary);
+}
+
+.btn-pill-accent:hover {
+  background-color: #e0a904;
+}
+
+.btn-pill-accent:active {
+  transform: scale(0.97);
+}
+
+.btn-pill-dark {
+  background-color: var(--ink-primary);
+  color: var(--paper-cream);
+}
+
+.btn-pill-dark:hover {
+  background-color: #2c2a27;
+}
+
+.btn-pill-dark:active {
+  transform: scale(0.97);
+}
+
+.btn-pill-ghost {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border: 1px solid rgba(23, 22, 21, 0.16);
+}
+
+.btn-pill-ghost:hover {
+  background-color: rgba(23, 22, 21, 0.06);
+}
+
+.btn-pill-ghost:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-pill,
+  .paper-boil-layer,
+  .crt-scanlines {
+    animation: none !important;
+    transition: none !important;
+  }
+}
